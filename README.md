@@ -6,6 +6,7 @@ A command-line task manager built with TypeScript and Node.js. Tasks are stored 
 - Add, list, complete, and delete tasks
 - Strongly typed with TypeScript (`strict` mode)
 - Persistent storage using a JSON file
+- AI agent mode: manage tasks in natural language using Gemini function calling
 
 ## Tech Stack
 TypeScript, Node.js, tsx

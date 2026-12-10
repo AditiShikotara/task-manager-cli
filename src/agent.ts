@@ -9,7 +9,6 @@ const MAX_STEPS = 5;
 const SYSTEM_PROMPT =
   "Tum ek task manager assistant ho. Tasks manage karne ke liye diye gaye tools use karo. Hinglish me chhote jawab do.";
 
-// ---------- Hissa 2: Menu card (tools ki list) ----------
 const functionDeclarations: FunctionDeclaration[] = [
   {
     name: "add_task",
@@ -50,7 +49,7 @@ const functionDeclarations: FunctionDeclaration[] = [
   },
 ];
 
-// ---------- Hissa 3: Chef (asli kaam) ----------
+
 type ToolArgs = Record<string, unknown>;
 
 function runTool(name: string, args: ToolArgs): unknown {
@@ -77,7 +76,6 @@ function runTool(name: string, args: ToolArgs): unknown {
   }
 }
 
-// ---------- Hissa 4a: Waiter ka loop ----------
 async function ask(contents: Content[]): Promise<string> {
   for (let step = 0; step < MAX_STEPS; step++) {
     const response = await ai.models.generateContent({
@@ -101,7 +99,7 @@ async function ask(contents: Content[]): Promise<string> {
     const parts = calls.map((call) => {
       const name = call.name ?? "";
       const result = runTool(name, (call.args ?? {}) as ToolArgs);
-      console.log(`  [tool] ${name}(${JSON.stringify(call.args)})`);
+      // console.log(`  [tool] ${name}(${JSON.stringify(call.args)})`);
       return { functionResponse: { name, response: { result }, id: call.id } };
     });
 
@@ -111,7 +109,6 @@ async function ask(contents: Content[]): Promise<string> {
   return "Bahut zyada steps ho gaye, isliye ruk gayi.";
 }
 
-// ---------- Hissa 4b: main (terminal) ----------
 async function main(): Promise<void> {
   const contents: Content[] = [];
   const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
